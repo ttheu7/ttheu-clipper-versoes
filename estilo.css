@@ -1,0 +1,238 @@
+/* ttheu-clipper · site — guia de estilo ttheu: roxo-noite, vidro, Poppins, degradê roxo→rosa */
+@font-face { font-family: "Poppins"; src: url("fonte/Poppins-Medium.woff2") format("woff2"); font-weight: 500; font-display: swap }
+@font-face { font-family: "Poppins"; src: url("fonte/Poppins-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap }
+@font-face { font-family: "Poppins"; src: url("fonte/Poppins-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap }
+@font-face { font-family: "Poppins"; src: url("fonte/Poppins-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap }
+
+:root {
+  --noite1: #2a1b6e; --noite2: #140d33; --noite3: #0d0828;
+  --card-rgb: 26, 22, 56; --card: rgba(var(--card-rgb), .72); --card-forte: rgba(var(--card-rgb), .86);
+  --a: #7c4dff; --b: #c84dff; --lilas: #cdb6ff; --rosa: #ffc2ec;
+  --a-rgb: 124, 77, 255; --b-rgb: 200, 77, 255; --borda-rgb: 200, 160, 255; --escuro-rgb: 13, 8, 40;
+  --borda: inset 0 0 0 1px rgba(var(--borda-rgb), .16);
+  --sombra: 0 24px 60px rgba(5, 3, 18, .55);
+  --twitch: #8a45ff; --yt: #ff2d48; --kick: #22b80f;
+  --suave: rgba(255, 255, 255, .66);
+  --largura: 1180px;
+}
+* { box-sizing: border-box }
+html { scroll-behavior: smooth; background: var(--noite3) }
+body { margin: 0; font: 500 16px/1.6 Poppins, "Segoe UI", system-ui, sans-serif; color: #fff; overflow-x: clip;
+  background: radial-gradient(1200px 800px at 85% -10%, rgba(var(--a-rgb), .35), transparent 60%),
+              radial-gradient(900px 700px at -10% 40%, rgba(var(--b-rgb), .14), transparent 60%),
+              linear-gradient(170deg, var(--noite1), var(--noite2) 45%, var(--noite3)) }
+h1, h2, h3, h4 { margin: 0; font-weight: 800; letter-spacing: -.03em; line-height: 1.08 }
+p { margin: 0 }
+a { color: var(--lilas); text-underline-offset: 3px }
+::selection { background: rgba(var(--b-rgb), .5) }
+img { max-width: 100%; display: block }
+.envolve { width: min(var(--largura), 100% - 48px); margin-inline: auto }
+.degrade { background: linear-gradient(95deg, var(--lilas), var(--rosa) 55%, #fff); -webkit-background-clip: text; background-clip: text; color: transparent }
+.selo { display: inline-flex; align-items: center; gap: 8px; font: 600 12px/1 Poppins; letter-spacing: .16em; text-transform: uppercase; color: var(--lilas) }
+.selo::before { content: ""; width: 26px; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--a), var(--b)) }
+:focus-visible { outline: 2px solid var(--rosa); outline-offset: 3px; border-radius: 8px }
+
+/* ------------------------------------------------ topo */
+.topo { position: sticky; top: 0; z-index: 20; backdrop-filter: blur(14px) saturate(1.2); background: rgba(var(--escuro-rgb), .55);
+  box-shadow: 0 1px 0 rgba(var(--borda-rgb), .1); transition: background .3s }
+.topo .envolve { display: flex; align-items: center; gap: 28px; height: 72px }
+.marca { display: flex; align-items: center; gap: 12px; text-decoration: none; color: #fff }
+.marca img { width: 40px; height: 40px; filter: drop-shadow(0 6px 16px rgba(var(--a-rgb), .5)) }
+.marca b { font-weight: 800; font-size: 19px; letter-spacing: -.02em; line-height: 1 }
+.marca small { display: block; font: 600 10px/1.4 Poppins; letter-spacing: .16em; text-transform: uppercase; color: var(--lilas) }
+.topo nav { display: flex; gap: 6px; margin-left: auto }
+.topo nav a { color: var(--suave); text-decoration: none; font-weight: 600; font-size: 14.5px; padding: 8px 14px; border-radius: 12px; transition: .2s }
+.topo nav a:hover { color: #fff; background: rgba(255, 255, 255, .06) }
+
+/* ------------------------------------------------ botões */
+.botao { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 700 15.5px/1 Poppins; color: #fff; border: 0; cursor: pointer;
+  padding: 16px 26px; border-radius: 16px; background: linear-gradient(100deg, var(--a), var(--b)); position: relative; isolation: isolate;
+  box-shadow: 0 12px 30px rgba(var(--a-rgb), .45), inset 0 1px 0 rgba(255, 255, 255, .25); transition: transform .2s, box-shadow .2s }
+.botao:hover { transform: translateY(-2px); box-shadow: 0 18px 40px rgba(var(--b-rgb), .5), inset 0 1px 0 rgba(255, 255, 255, .3) }
+.botao svg { width: 18px; height: 18px; fill: currentColor }
+.botao.vidro { background: rgba(255, 255, 255, .06); box-shadow: var(--borda); color: #fff }
+.botao.vidro:hover { background: rgba(255, 255, 255, .1); box-shadow: inset 0 0 0 1px rgba(var(--borda-rgb), .35) }
+.botao.mini { padding: 10px 16px; font-size: 14px; border-radius: 12px }
+
+/* ------------------------------------------------ herói */
+.heroi { position: relative; overflow-x: clip; min-height: calc(100vh - 72px); display: grid; align-items: center; padding: 40px 0 70px }
+.heroi .envolve { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 32px; align-items: center }
+.heroi h1 { font-size: clamp(40px, 5vw, 74px); margin: 22px 0 22px }
+.heroi h1 .linha { display: block }
+.heroi .sub { font-size: clamp(16px, 1.5vw, 19px); color: var(--suave); max-width: 520px }
+.heroi .acoes { display: flex; flex-wrap: wrap; gap: 14px; margin: 34px 0 22px }
+.versao { display: inline-flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--suave); padding: 8px 14px 8px 10px; border-radius: 40px;
+  background: rgba(var(--card-rgb), .6); box-shadow: var(--borda) }
+.versao .bolinha { width: 8px; height: 8px; border-radius: 50%; background: #74e68f; box-shadow: 0 0 10px #74e68f }
+.versao b { color: #fff; font-weight: 700 }
+.palco { position: relative; height: min(78vh, 720px); min-height: 520px }
+.palco canvas { position: absolute; inset: -60px -80px -60px -40px; width: calc(100% + 120px) !important; height: calc(100% + 120px) !important; touch-action: pan-y; cursor: grab }
+.palco canvas.arrastando { cursor: grabbing }
+.palco .dica3d { position: absolute; left: 50%; bottom: 6px; transform: translateX(-50%); white-space: nowrap; font: 600 12px/1 Poppins; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--lilas); opacity: .8; display: flex; gap: 10px; align-items: center; pointer-events: none }
+.palco .dica3d i { width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; box-shadow: inset 0 0 0 1.5px rgba(var(--borda-rgb), .45); font-style: normal; font-size: 11px }
+.palco .reserva { position: absolute; inset: 0; display: none; place-items: center }
+.palco .reserva img { width: 62%; max-width: 340px; filter: drop-shadow(0 30px 60px rgba(var(--a-rgb), .55)); animation: flutuar 5s ease-in-out infinite }
+.sem3d .palco .reserva { display: grid }
+.sem3d .palco canvas, .sem3d .palco .dica3d { display: none }
+@keyframes flutuar { 50% { transform: translateY(-14px) rotate(-2deg) } }
+.rolar { position: absolute; left: 50%; bottom: 20px; width: 26px; height: 42px; border-radius: 14px; box-shadow: inset 0 0 0 2px rgba(var(--borda-rgb), .35); transform: translateX(-50%) }
+.rolar::after { content: ""; position: absolute; left: 50%; top: 9px; width: 4px; height: 8px; margin-left: -2px; border-radius: 2px; background: var(--lilas); animation: rolar 1.8s infinite }
+@keyframes rolar { 60% { transform: translateY(12px); opacity: 0 } 61% { transform: none; opacity: 0 } }
+
+/* ------------------------------------------------ faixa de plataformas */
+.faixa { padding: 26px 0; background: rgba(var(--escuro-rgb), .5); box-shadow: inset 0 1px 0 rgba(var(--borda-rgb), .08), inset 0 -1px 0 rgba(var(--borda-rgb), .08) }
+.faixa .envolve { display: flex; align-items: center; justify-content: center; gap: 18px 34px; flex-wrap: wrap; font-weight: 600; color: var(--suave); font-size: 15px }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 30px; color: #fff; font-weight: 700; font-size: 14px }
+.chip::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #fff }
+.chip.twitch { background: linear-gradient(120deg, var(--twitch), #4b1fa8) }
+.chip.kick { background: linear-gradient(120deg, var(--kick), #0e6b04) }
+.chip.yt { background: linear-gradient(120deg, var(--yt), #a3001c) }
+.chip.saida { background: rgba(255, 255, 255, .08); box-shadow: var(--borda) }
+.seta { color: var(--lilas); font-size: 22px }
+
+/* ------------------------------------------------ seções */
+.secao { padding: 120px 0; overflow-x: clip }
+.secao .cabeca { max-width: 820px; margin-bottom: 56px }
+.secao h2 { font-size: clamp(34px, 4.4vw, 56px); margin: 16px 0 18px }
+.secao .cabeca p { color: var(--suave); font-size: 18px }
+.revelar { opacity: 0; transform: translateY(26px); transition: opacity .8s cubic-bezier(.2, .7, .2, 1), transform .8s cubic-bezier(.2, .7, .2, 1) }
+.revelar.visto { opacity: 1; transform: none }
+
+/* passos + mapa de hype */
+.passos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: passo }
+.passo { padding: 26px 24px 28px; border-radius: 24px; background: var(--card); box-shadow: var(--borda); position: relative; overflow: hidden; counter-increment: passo }
+.passo::before { content: "0" counter(passo); font: 800 15px/1 Poppins; color: transparent; background: linear-gradient(90deg, var(--lilas), var(--rosa)); -webkit-background-clip: text; background-clip: text; letter-spacing: .06em }
+.passo::after { content: ""; position: absolute; right: -40px; top: -40px; width: 110px; height: 110px; border-radius: 50%; background: rgba(var(--a-rgb), .16) }
+.passo h3 { font-size: 21px; margin: 14px 0 8px }
+.passo p { color: var(--suave); font-size: 15px }
+.mapa { margin-top: 26px; padding: 26px 26px 18px; border-radius: 28px; background: var(--card-forte); box-shadow: var(--borda), var(--sombra); position: relative }
+.mapa .titulo { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 14px }
+.mapa .titulo b { font-weight: 700; font-size: 17px }
+.mapa .titulo span { font-size: 13.5px; color: var(--suave) }
+.mapa canvas { width: 100%; height: 190px; display: block; cursor: crosshair }
+.mapa .legenda { display: flex; gap: 22px; flex-wrap: wrap; font-size: 13px; color: var(--suave); margin-top: 10px }
+.mapa .legenda i { display: inline-block; width: 18px; height: 4px; border-radius: 2px; margin-right: 8px; vertical-align: middle }
+.balao { position: absolute; pointer-events: none; padding: 12px 14px; border-radius: 14px; background: #fff; color: var(--noite2); font-size: 13px; line-height: 1.4;
+  box-shadow: 0 14px 30px rgba(5, 3, 18, .5); transform: translate(-50%, calc(-100% - 14px)); opacity: 0; transition: opacity .15s; min-width: 170px }
+.balao b { display: block; font-weight: 800; font-size: 14.5px }
+.balao em { font-style: normal; color: #7c4dff; font-weight: 700 }
+.balao.ver { opacity: 1 }
+
+/* recursos */
+.grade { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; perspective: 1200px }
+.recurso { padding: 30px 28px 32px; border-radius: 26px; background: var(--card); box-shadow: var(--borda); position: relative; transform-style: preserve-3d;
+  transition: transform .25s ease-out, box-shadow .3s; will-change: transform; overflow: hidden }
+.recurso:hover { box-shadow: inset 0 0 0 1px rgba(var(--borda-rgb), .38), 0 30px 60px rgba(5, 3, 18, .5) }
+.recurso .brilho { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(var(--b-rgb), .22), transparent 60%) }
+.recurso:hover .brilho { opacity: 1 }
+.recurso .icone { width: 54px; height: 54px; border-radius: 17px; display: grid; place-items: center; background: linear-gradient(135deg, var(--a), var(--b));
+  box-shadow: 0 10px 24px rgba(var(--a-rgb), .45); transform: translateZ(40px) }
+.recurso .icone svg { width: 26px; height: 26px; fill: #fff }
+.recurso h3 { font-size: 21px; margin: 22px 0 10px; transform: translateZ(26px) }
+.recurso p { color: var(--suave); font-size: 15px; transform: translateZ(14px) }
+
+/* no seu pc */
+.local { display: grid; grid-template-columns: 1fr 1fr; gap: 54px; align-items: center }
+.cofre { position: relative; aspect-ratio: 1; max-width: 460px; justify-self: center; width: 100%; display: grid; place-items: center }
+.cofre .anel { position: absolute; border-radius: 50%; box-shadow: inset 0 0 0 1.5px rgba(var(--borda-rgb), .22) }
+.cofre .anel:nth-child(1) { inset: 0; animation: girar 40s linear infinite }
+.cofre .anel:nth-child(2) { inset: 13%; animation: girar 28s linear infinite reverse }
+.cofre .anel:nth-child(3) { inset: 26%; box-shadow: inset 0 0 0 1.5px rgba(var(--borda-rgb), .3) }
+.cofre .anel::before { content: ""; position: absolute; top: -6px; left: 50%; width: 12px; height: 12px; border-radius: 50%; background: var(--rosa); box-shadow: 0 0 18px var(--rosa) }
+.cofre .anel:nth-child(3)::before { display: none }
+.cofre .pc { position: relative; width: 44%; aspect-ratio: 1; border-radius: 30%; display: grid; place-items: center; background: linear-gradient(135deg, var(--a), var(--b));
+  box-shadow: 0 30px 70px rgba(var(--a-rgb), .55), inset 0 2px 0 rgba(255, 255, 255, .25) }
+.cofre .pc svg { width: 46%; fill: #fff }
+@keyframes girar { to { transform: rotate(1turn) } }
+.lista-check { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 16px }
+.lista-check li { display: grid; grid-template-columns: 30px 1fr; gap: 14px; color: var(--suave) }
+.lista-check li b { color: #fff; font-weight: 700 }
+.lista-check li::before { content: ""; width: 30px; height: 30px; border-radius: 10px; background: rgba(var(--a-rgb), .25) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23cdb6ff' d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E") center/18px no-repeat }
+
+/* baixar */
+.baixar { position: relative; border-radius: 34px; padding: 56px; background: linear-gradient(135deg, rgba(var(--a-rgb), .32), rgba(var(--b-rgb), .18)), var(--card-forte);
+  box-shadow: inset 0 0 0 1px rgba(var(--borda-rgb), .25), var(--sombra); overflow: hidden; display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px }
+.baixar::before { content: ""; position: absolute; right: -120px; bottom: -160px; width: 420px; height: 420px; border-radius: 58% 42% 50% 50% / 55% 45% 55% 45%; background: rgba(var(--b-rgb), .18) }
+.baixar > * { position: relative }
+.baixar h2 { font-size: clamp(32px, 3.8vw, 48px); margin: 14px 0 14px }
+.baixar .sub { color: var(--suave) }
+.baixar .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 26px }
+.instalar { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; counter-reset: i }
+.instalar li { counter-increment: i; display: grid; grid-template-columns: 32px 1fr; gap: 12px; align-items: start; font-size: 15px; color: var(--suave) }
+.instalar li::before { content: counter(i); width: 32px; height: 32px; border-radius: 11px; display: grid; place-items: center; font-weight: 800; color: #fff; background: rgba(255, 255, 255, .1); box-shadow: var(--borda) }
+.instalar code, .doc code { font: 600 13.5px/1 ui-monospace, Consolas, monospace; background: rgba(var(--escuro-rgb), .6); padding: 3px 7px; border-radius: 7px; color: var(--rosa) }
+.notas { align-self: start; border-radius: 24px; padding: 26px; background: rgba(var(--escuro-rgb), .55); box-shadow: var(--borda); max-height: 470px; overflow: auto }
+.notas .cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px }
+.notas .tag { font: 800 22px/1 Poppins; letter-spacing: -.02em }
+.notas .quando { font-size: 13px; color: var(--lilas) }
+.notas .corpo { font-size: 14.5px; color: var(--suave) }
+.notas .corpo h4 { color: #fff; font-size: 15px; letter-spacing: 0; margin: 16px 0 6px }
+.notas .corpo ul { margin: 0; padding-left: 18px; display: grid; gap: 5px }
+.notas .corpo li::marker { color: var(--b) }
+.notas .esqueleto { height: 12px; border-radius: 6px; margin: 10px 0; background: linear-gradient(90deg, rgba(255,255,255,.05), rgba(255,255,255,.12), rgba(255,255,255,.05)); background-size: 200% 100%; animation: brilhar 1.4s infinite }
+@keyframes brilhar { to { background-position: -200% 0 } }
+.requisitos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px }
+.requisitos span { font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 20px; background: rgba(255, 255, 255, .07); box-shadow: var(--borda); color: var(--lilas) }
+
+/* ------------------------------------------------ rodapé */
+.rodape { margin-top: 40px; padding: 46px 0 50px; background: rgba(var(--escuro-rgb), .7); box-shadow: inset 0 1px 0 rgba(var(--borda-rgb), .1) }
+.rodape .envolve { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px }
+.rodape p { color: var(--suave); font-size: 14px; margin-top: 14px; max-width: 360px }
+.rodape h4 { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--lilas); font-weight: 600; margin-bottom: 14px }
+.rodape ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
+.rodape ul a { color: #fff; text-decoration: none; font-weight: 600; font-size: 15px }
+.rodape ul a:hover { color: var(--rosa) }
+.rodape .fim { grid-column: 1/-1; padding-top: 26px; margin-top: 8px; box-shadow: inset 0 1px 0 rgba(var(--borda-rgb), .1); font-size: 13px; color: rgba(255, 255, 255, .45); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px }
+
+/* ------------------------------------------------ páginas de texto (privacidade, termos) */
+.doc { padding: 70px 0 40px }
+.doc .envolve { max-width: 820px }
+.doc h1 { font-size: clamp(38px, 5vw, 60px); margin: 16px 0 12px }
+.doc .atualizado { color: var(--lilas); font-size: 14px }
+.doc .resumo { margin: 34px 0 10px; padding: 24px 26px; border-radius: 22px; background: linear-gradient(135deg, rgba(var(--a-rgb), .25), rgba(var(--b-rgb), .12)); box-shadow: inset 0 0 0 1px rgba(var(--borda-rgb), .25) }
+.doc .resumo b { font-weight: 700 }
+.doc h2 { font-size: 26px; margin: 46px 0 12px; letter-spacing: -.02em }
+.doc h3 { font-size: 18px; margin: 26px 0 8px; letter-spacing: -.01em }
+.doc p, .doc li { color: rgba(255, 255, 255, .78); font-size: 16px }
+.doc p + p { margin-top: 12px }
+.doc ul { padding-left: 20px; display: grid; gap: 8px; margin: 12px 0 }
+.doc li::marker { color: var(--b) }
+.doc table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 15px; border-radius: 16px; overflow: hidden; box-shadow: var(--borda) }
+.doc th, .doc td { text-align: left; padding: 12px 14px; vertical-align: top }
+.doc th { background: rgba(var(--a-rgb), .25); font-weight: 700 }
+.doc td { background: rgba(var(--card-rgb), .6); color: rgba(255, 255, 255, .78); border-top: 1px solid rgba(var(--borda-rgb), .1) }
+.doc .ingles { margin-top: 70px; padding-top: 30px; box-shadow: inset 0 1px 0 rgba(var(--borda-rgb), .15) }
+.doc .ingles .selo::after { content: "English" }
+
+/* ------------------------------------------------ responsivo */
+.so-toque { display: none }
+@media (hover: none) { .so-mouse { display: none } .so-toque { display: inline } .rolar { display: none } }
+@media (max-width: 980px) {
+  .heroi .envolve, .local, .baixar { grid-template-columns: 1fr }
+  .palco { height: 560px; min-height: 0 }
+  .palco canvas { inset: -30px -24px; width: calc(100% + 48px) !important; height: calc(100% + 60px) !important }
+  .passos { grid-template-columns: 1fr 1fr }
+  .grade { grid-template-columns: 1fr 1fr }
+  .rodape .envolve { grid-template-columns: 1fr 1fr }
+  .rodape .envolve > :first-child { grid-column: 1/-1 }
+  .baixar { padding: 36px 28px }
+  .topo nav a:not(.botao) { display: none }
+}
+@media (max-width: 620px) {
+  .passos, .grade { grid-template-columns: 1fr }
+  .secao { padding: 80px 0 }
+  .palco { height: 440px }
+  .palco canvas { inset: -30px 0 !important; width: 100% !important; height: calc(100% + 60px) !important }
+  .palco .dica3d { white-space: normal; text-align: center; width: 92%; justify-content: center; line-height: 1.5 }
+  .palco .dica3d i { display: none }
+  .heroi .envolve { gap: 0 }
+  .heroi { padding-top: 20px }
+  .marca small { display: none }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  .revelar { opacity: 1; transform: none; transition: none }
+  .cofre .anel, .rolar::after, .palco .reserva img { animation: none }
+}
