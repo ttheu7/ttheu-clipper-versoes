@@ -26,7 +26,7 @@
   <div class="envolve">
     <span class="selo">Legal</span>
     <h1>Política de <span class="degrade">Privacidade</span></h1>
-    <p class="atualizado">Atualizada em 19 de dezembro de 2026</p>
+    <p class="atualizado">Atualizada em 20 de dezembro de 2026</p>
 
     <div class="resumo">
       <p><b>Resumo:</b> o ttheu-clipper é um programa que roda no seu computador. Ele não tem servidor nem conta de usuário, e nós não recebemos nenhum dado seu. As suas lives, clipes, transcrições e logins ficam no seu PC. Algo só sai dele quando você usa uma função que depende de outro serviço, como postar numa rede social ou usar uma IA online, e aí vai direto do seu PC para esse serviço.</p>
@@ -69,15 +69,15 @@
     <p>O app não lê seus seguidores, mensagens, vídeos antigos nem estatísticas.</p>
     <h3>YouTube</h3>
     <p>O ttheu-clipper usa os <b>Serviços de API do YouTube</b> (YouTube API Services) para enviar os seus clipes ao seu canal. Ao conectar o YouTube, você também fica sujeito à <a href="https://policies.google.com/privacy">Política de Privacidade do Google</a> e aos <a href="https://www.youtube.com/t/terms">Termos de Serviço do YouTube</a>.</p>
-    <p>Com a sua autorização, o app acessa só isto da sua conta Google:</p>
+    <p>Ao conectar o YouTube, o app pede estas permissões:</p>
     <ul>
-      <li>o nome do seu canal, para mostrar qual canal está conectado;</li>
-      <li>o envio dos clipes que você confirma, com o título, a descrição, as tags e a visibilidade (pública, não listada ou privada) que você escolhe, e a mudança do horário de um clipe agendado;</li>
-      <li>o número de visualizações dos clipes que você enviou pelo app, mostrado só no seu painel.</li>
+      <li><code>youtube.upload</code>: enviar os clipes que você confirma, com o título, a descrição, as tags e a visibilidade (pública, não listada ou privada) que você escolhe.</li>
+      <li><code>youtube.force-ssl</code>: ler o nome, o @ e a foto do seu canal para mostrar qual canal está conectado, mudar o horário de lançamento de um clipe agendado quando você muda a hora no app, apagar do YouTube um clipe agendado quando você cancela o agendamento e ler o número de visualizações dos clipes que você enviou pelo app, mostrado só no seu painel.</li>
     </ul>
+    <p>O app só mexe nos vídeos que ele mesmo enviou e só quando você pede. Ele não apaga nem altera outros vídeos do seu canal, não lê comentários e não publica nada sem a sua confirmação.</p>
     <p>Esses dados e o acesso (token) ficam apenas no seu computador. Nada é enviado para nós ou compartilhado com terceiros. Você pode remover o acesso do ttheu-clipper à sua conta Google a qualquer momento na <a href="https://security.google.com/settings/security/permissions">página de permissões de segurança do Google</a>. Ao clicar em <b>Desconectar</b> no app, o ttheu-clipper revoga o acesso no Google na mesma hora e apaga o token do seu computador. Se o Google não responder (por exemplo, sem internet), o app avisa e você pode remover o acesso pela página acima. Para apagar todos os dados guardados, exclua a pasta do programa.</p>
     <h3>Instagram</h3>
-    <p>O app usa as permissões necessárias para publicar Reels na sua conta profissional do Instagram. Ele não lê mensagens nem dados de terceiros.</p>
+    <p>O app usa as permissões necessárias para publicar Reels na sua conta profissional do Instagram e lê o nome, o @ e a foto do seu perfil para mostrar qual conta está conectada. Ele não lê mensagens nem dados de terceiros.</p>
     <h3>Como desconectar</h3>
     <p>No app, em <b>Contas</b>, clique em Desconectar na rede desejada. O acesso salvo no seu PC é apagado. No YouTube, o app também revoga o acesso no Google na hora, então a autorização deixa de valer mesmo fora do seu PC. Você também pode remover o ttheu-clipper nas configurações de apps conectados de cada rede (no Google, em <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>).</p>
 
@@ -104,7 +104,7 @@
       <h2>Privacy Policy summary</h2>
       <p>ttheu-clipper is a free Windows desktop app for live streamers. It runs entirely on the user's computer and has no servers or user accounts. We do not collect, store, sell or share any personal data. Recordings, clips, chat logs, transcripts and settings stay on the user's disk. Access tokens and API keys are stored in the Windows Credential Manager.</p>
       <p>Data leaves the computer only when the user uses a feature that needs another service, and it goes directly from the user's computer to that service: live platforms (Twitch, Kick, YouTube) to download a stream and its chat; TikTok, Instagram and YouTube when the user clicks to post or schedule a clip; the AI provider the user chooses (Gemini, Claude, OpenAI or compatible), which receives transcript excerpts to rate clips and suggest titles (with Ollama, AI runs locally); Telegram, only if the user enables the optional bot; GitHub, to check for updates.</p>
-      <p>YouTube: ttheu-clipper uses YouTube API Services. By connecting YouTube, users are also subject to the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. With the user's authorization, the app reads the channel name, uploads the clips the user confirms (with the title, description, tags and privacy status the user chooses), changes the publish time of a scheduled clip, and reads view counts of clips uploaded through the app. This data and the access token stay only on the user's computer and are never sent to us or shared. Users can revoke the app's access at any time at <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.</p>
+      <p>YouTube: ttheu-clipper uses YouTube API Services. By connecting YouTube, users are also subject to the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Scopes: <code>youtube.upload</code> uploads the clips the user confirms (with the title, description, tags and privacy status the user chooses). <code>youtube.force-ssl</code> reads the channel name, handle and avatar to show which channel is connected, changes the publish time of a scheduled clip when the user changes it in the app, deletes a scheduled clip from YouTube when the user cancels it, and reads view counts of clips uploaded through the app. The app only changes or deletes videos it uploaded itself, and only when the user asks. This data and the access token stay only on the user's computer and are never sent to us or shared. Users can revoke the app's access at any time at <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.</p>
       <p>TikTok scopes: <code>user.info.basic</code> (show the creator's avatar and nickname on the posting screen), <code>video.upload</code> (send a clip to the creator's TikTok drafts) and <code>video.publish</code> (post a clip when the creator clicks Post). The app does not read followers, messages, past videos or analytics. Users can disconnect any account in the app's Accounts screen, which deletes the stored token. For YouTube, disconnecting also revokes the access token at Google immediately (oauth2.googleapis.com/revoke). Contact: <a href="https://github.com/ttheu7/ttheu-clipper-versoes/issues">github.com/ttheu7/ttheu-clipper-versoes/issues</a>.</p>
     </section>
   </div>
