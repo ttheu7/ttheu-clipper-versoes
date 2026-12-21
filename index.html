@@ -40,12 +40,13 @@
         <h1><span class="linha">Sua live acabou.</span><span class="linha degrade">Os clipes já estão prontos.</span></h1>
         <p class="sub">O ttheu-clipper roda no seu PC junto com o OBS. Ele acha os melhores momentos da live pelo chat e pelo áudio, edita em vertical com legenda e posta no TikTok, no Reels e no Shorts.</p>
         <div class="acoes">
-          <a class="botao" href="https://github.com/ttheu7/ttheu-clipper-versoes/releases/latest" data-baixar>
+          <a class="botao" href="https://github.com/ttheu7/ttheu-clipper-versoes/releases/download/v2026.12.23.5/ttheu-clipper-instalador-2026.12.23.5.exe" data-baixar="exe">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z"/></svg>
-            Baixar a versão mais nova
+            Baixar o instalador
           </a>
           <a class="botao vidro" href="#como">Ver como funciona</a>
         </div>
+        <span class="novo-instalador"><b>Novo:</b> agora tem instalador pra Windows (.exe e .msi). Dois cliques e pronto.</span>
         <span class="versao" data-versao><span class="bolinha"></span><span>Buscando a versão mais nova…</span></span>
       </div>
       <div class="palco">
@@ -143,20 +144,25 @@
         <div>
           <span class="selo">Baixar</span>
           <h2>Comece na próxima live</h2>
-          <p class="sub">Grátis. Todas as versões ficam no GitHub, com o que mudou em cada uma.</p>
+          <p class="sub">Grátis. Agora com instalador: ele instala na sua conta do Windows, cria o atalho com ícone e prepara tudo sozinho.</p>
           <div class="acoes">
-            <a class="botao" href="https://github.com/ttheu7/ttheu-clipper-versoes/releases/latest" data-baixar>
+            <a class="botao" href="https://github.com/ttheu7/ttheu-clipper-versoes/releases/download/v2026.12.23.5/ttheu-clipper-instalador-2026.12.23.5.exe" data-baixar="exe">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4h2v9.2l3.6-3.6 1.4 1.4-6 6-6-6 1.4-1.4 3.6 3.6zM5 18h14v2H5z"/></svg>
-              <span data-rotulo>Baixar a versão mais nova</span>
+              <span data-rotulo="exe">Baixar o instalador 2026.12.23.5 (.exe)</span>
             </a>
-            <a class="botao vidro" href="https://github.com/ttheu7/ttheu-clipper-versoes/releases">Todas as versões</a>
+            <a class="botao vidro" href="https://github.com/ttheu7/ttheu-clipper-versoes/releases/download/v2026.12.23.5/ttheu-clipper-2026.12.23.5.msi" data-baixar="msi"><span data-rotulo="msi">Instalador .msi</span></a>
+          </div>
+          <div class="outros-downloads">
+            <a href="https://github.com/ttheu7/ttheu-clipper-versoes/releases/download/v2026.12.23.5/ttheu-clipper-main.zip" data-baixar="zip">Prefere o .zip?</a>
+            <a href="https://github.com/ttheu7/ttheu-clipper-versoes/releases">Todas as versões</a>
           </div>
           <ol class="instalar">
-            <li><span>Baixe o <code>.zip</code> e extraia numa pasta fora do OneDrive, por exemplo <code>C:\ttheu-clipper</code>.</span></li>
-            <li><span>Rode o <code>instalar.bat</code>. Ele prepara tudo e instala o FFmpeg se faltar.</span></li>
-            <li><span>Abra pelo atalho <b>ttheu-clipper</b> no Menu Iniciar e conecte suas contas no painel.</span></li>
+            <li><span>Baixe o <b>instalador</b> e abra. Se o Windows mostrar o aviso azul do SmartScreen, clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b> (o app ainda não tem assinatura digital paga).</span></li>
+            <li><span>Ele copia o app, cria o atalho <b>ttheu-clipper</b> no Menu Iniciar e na Área de Trabalho e prepara o Python, o FFmpeg e o resto. Leva alguns minutos na primeira vez.</span></li>
+            <li><span>Abra pelo atalho e conecte suas contas no painel. As próximas versões o próprio app avisa e instala com um clique.</span></li>
           </ol>
-          <div class="requisitos"><span>Windows 10 ou 11</span><span>Python 3.12</span><span>OBS Studio (opcional)</span><span>Placa de vídeo ajuda, não é obrigatória</span></div>
+          <p class="nota-zip">Pelo <code>.zip</code>: extraia numa pasta fora do OneDrive (ex.: <code>C:\ttheu-clipper</code>) e abra o <code>ttheu-clipper.exe</code> que vem dentro. Na primeira vez ele prepara tudo.</p>
+          <div class="requisitos"><span>Windows 10 ou 11</span><span>O instalador prepara o Python sozinho</span><span>OBS Studio (opcional)</span><span>Placa de vídeo ajuda, não é obrigatória</span></div>
         </div>
         <div class="notas" aria-live="polite">
           <div class="cab"><span class="tag" data-tag>Novidades</span><span class="quando" data-quando></span></div>

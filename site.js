@@ -133,11 +133,17 @@ function haQuanto(data) {
 fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { Accept: "application/vnd.github+json" } })
   .then(r => r.ok ? r.json() : Promise.reject(r.status))
   .then(rel => {
-    const tag = rel.tag_name || rel.name, zip = (rel.assets || []).find(a => /\.zip$/i.test(a.name))
-    document.querySelectorAll("[data-versao]").forEach(el => el.innerHTML = `<span class="bolinha"></span><span>Versão <b>${esc(tag)}</b> · ${haQuanto(rel.published_at)}</span>`)
-    document.querySelectorAll("[data-baixar]").forEach(a => a.href = zip ? zip.browser_download_url : rel.html_url)
-    document.querySelectorAll("[data-rotulo]").forEach(s => s.textContent = zip ? `Baixar ${tag} (.zip)` : `Baixar ${tag}`)
-    document.querySelector("[data-tag]").textContent = tag
+    const tag = rel.tag_name || rel.name, versao = String(tag).replace(/^v/, ""), as = rel.assets || []
+    // cada botão aponta pro arquivo certo da versão mais nova (instalador .exe, .msi ou .zip)
+    const arq = { exe: as.find(a => /instalador.*\.exe$/i.test(a.name)) || as.find(a => /\.exe$/i.test(a.name)),
+                  msi: as.find(a => /\.msi$/i.test(a.name)), zip: as.find(a => /\.zip$/i.test(a.name)) }
+    document.querySelectorAll("[data-versao]").forEach(el => el.innerHTML = `<span class="bolinha"></span><span>Versão <b>${esc(versao)}</b> · ${haQuanto(rel.published_at)}</span>`)
+    document.querySelectorAll("[data-baixar]").forEach(a => { const x = arq[a.dataset.baixar] || arq.zip; a.href = x ? x.browser_download_url : rel.html_url })
+    document.querySelectorAll("[data-rotulo]").forEach(s => {
+      const k = s.dataset.rotulo, x = arq[k], mb = x ? ` · ${(x.size / 2 ** 20).toFixed(1).replace(".", ",")} MB` : ""
+      s.textContent = k === "msi" ? `Instalador .msi${mb}` : x ? `Baixar o instalador ${versao} (.exe${mb})` : `Baixar ${versao}`
+    })
+    document.querySelector("[data-tag]").textContent = versao
     document.querySelector("[data-quando]").textContent = new Date(rel.published_at).toLocaleDateString("pt-BR", { day: "numeric", month: "long", year: "numeric" })
     document.querySelector("[data-notas]").innerHTML = notasHTML(rel.body) || "<p>Sem notas nesta versão.</p>"
   })
