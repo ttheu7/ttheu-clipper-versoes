@@ -240,7 +240,7 @@ img { max-width: 100%; display: block }
 }
 
 /* instalador (2026.12.23.5) */
-.novo-instalador { display: block; width: fit-content; max-width: 100%; margin: 14px 0 12px; padding: 8px 14px; border-radius: 14px; font-size: 13.5px; color: #fff; background: rgba(var(--b-rgb), .18); box-shadow: inset 0 0 0 1px rgba(var(--borda-rgb), .3) }
+.novo-instalador { display: block; width: fit-content; max-width: 100%; margin: 16px 0 18px; padding: 8px 14px; border-radius: 14px; font-size: 13.5px; color: #fff; background: rgba(var(--b-rgb), .18); box-shadow: inset 0 0 0 1px rgba(var(--borda-rgb), .3) }
 .novo-instalador b { color: var(--rosa) }
 .outros-downloads { display: flex; gap: 18px; flex-wrap: wrap; margin: -6px 0 22px; font-size: 14px; font-weight: 600 }
 .outros-downloads a { color: var(--lilas); text-decoration: none } .outros-downloads a:hover { text-decoration: underline }
