@@ -1,0 +1,9 @@
+{
+ "_leia": "Catálogo de plugins do app ttheu-clipper (aba Plugins). Cada plugin é só uma descrição de um efeito que o app já sabe desenhar (texto, selo ou barra). Nada aqui roda código no PC de ninguém.",
+ "plugins": [
+  {"id": "chamada-seguir", "nome": "Chamada pra seguir", "versao": 1, "efeito": "texto", "ia": true, "autor": "ttheu",
+   "descricao": "Nos últimos segundos, um convite curto pra seguir o canal, escrito pela IA no clima do clipe.",
+   "prompt": "Escreva um convite curtíssimo (até 6 palavras, sem emoji, sem aspas) pra pessoa seguir o canal e ver as próximas lives, no clima deste clipe. Título: {titulo}. O que acontece: {resumo}",
+   "params": {"posicao": "baixo", "inicio": -2.6, "dur": 2.6, "animacao": "desliza", "estilo": "balao", "max": 40}}
+ ]
+}
