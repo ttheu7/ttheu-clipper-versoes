@@ -26,7 +26,7 @@
   <div class="envolve">
     <span class="selo">Legal</span>
     <h1>Política de <span class="degrade">Privacidade</span></h1>
-    <p class="atualizado">Atualizada em 20 de dezembro de 2026</p>
+    <p class="atualizado">Atualizada em 26 de dezembro de 2026</p>
 
     <div class="resumo">
       <p><b>Resumo:</b> o ttheu-clipper é um programa que roda no seu computador. Ele não tem servidor nem conta de usuário, e nós não recebemos nenhum dado seu. As suas lives, clipes, transcrições e logins ficam no seu PC. Algo só sai dele quando você usa uma função que depende de outro serviço, como postar numa rede social ou usar uma IA online, e aí vai direto do seu PC para esse serviço.</p>
@@ -52,7 +52,7 @@
     <ul>
       <li><b>Plataformas de live (Twitch, Kick, YouTube):</b> pedidos para baixar a live e o chat que você escolheu.</li>
       <li><b>Redes onde você posta (TikTok, Instagram, YouTube):</b> quando você clica para postar ou agendar, o app envia o vídeo, o título, a descrição, as hashtags e as opções que você escolheu, como a privacidade. Para conectar, você faz login na própria rede, que devolve um acesso guardado no seu PC.</li>
-      <li><b>Provedor de IA que você escolher (Google Gemini, Anthropic Claude, OpenAI ou outro compatível):</b> trechos da transcrição e informações do momento (como o pico do chat) para avaliar o clipe e sugerir corte, título e descrição. Usa a sua própria chave. Com o <b>Ollama</b>, a IA roda no seu PC e nada sai.</li>
+      <li><b>Provedor de IA que você escolher (Google Gemini, Anthropic Claude, OpenAI ou outro compatível):</b> trechos da transcrição e informações do momento (como o pico do chat) para avaliar o clipe e sugerir corte, título e descrição. Se você clicar em <b>Analisar este post</b>, vão também os números e o texto dos comentários daquele post. Usa a sua própria chave. Com o <b>Ollama</b>, a IA roda no seu PC e nada sai.</li>
       <li><b>Telegram (opcional):</b> se você ligar a aprovação pelo celular com o bot do Telegram, os clipes prontos são enviados ao seu chat com o bot.</li>
       <li><b>Atualizações e modelos:</b> o app consulta o GitHub para saber se há versão nova e baixa modelos de transcrição e de IA (por exemplo do Hugging Face ou do Ollama) quando você pede.</li>
     </ul>
@@ -72,12 +72,15 @@
     <p>Ao conectar o YouTube, o app pede estas permissões:</p>
     <ul>
       <li><code>youtube.upload</code>: enviar os clipes que você confirma, com o título, a descrição, as tags e a visibilidade (pública, não listada ou privada) que você escolhe.</li>
-      <li><code>youtube.force-ssl</code>: ler o nome, o @ e a foto do seu canal para mostrar qual canal está conectado, mudar o horário de lançamento de um clipe agendado quando você muda a hora no app, apagar do YouTube um clipe agendado quando você cancela o agendamento e ler o número de visualizações dos clipes que você enviou pelo app, mostrado só no seu painel.</li>
+      <li><code>youtube.force-ssl</code>: ler o nome, o @ e a foto do seu canal para mostrar qual canal está conectado, mudar o horário de lançamento de um clipe agendado quando você muda a hora no app, apagar do YouTube um clipe agendado quando você cancela o agendamento e ler as visualizações, as curtidas e os comentários dos clipes que você enviou pelo app, mostrados só no seu painel.</li>
+      <li><code>yt-analytics.readonly</code> (opcional): ler quantos inscritos vieram de cada clipe, o tempo assistido, a retenção e de onde vieram as visualizações. O app só pede esta permissão se você clicar em <b>Liberar</b> na tela de métricas.</li>
     </ul>
-    <p>O app só mexe nos vídeos que ele mesmo enviou e só quando você pede. Ele não apaga nem altera outros vídeos do seu canal, não lê comentários e não publica nada sem a sua confirmação.</p>
-    <p>Esses dados e o acesso (token) ficam apenas no seu computador. Nada é enviado para nós ou compartilhado com terceiros. Você pode remover o acesso do ttheu-clipper à sua conta Google a qualquer momento na <a href="https://security.google.com/settings/security/permissions">página de permissões de segurança do Google</a>. Ao clicar em <b>Desconectar</b> no app, o ttheu-clipper revoga o acesso no Google na mesma hora e apaga o token do seu computador. Se o Google não responder (por exemplo, sem internet), o app avisa e você pode remover o acesso pela página acima. Para apagar todos os dados guardados, exclua a pasta do programa.</p>
+    <p>O app só mexe nos vídeos que ele mesmo enviou e só quando você pede. Ele não apaga nem altera outros vídeos do seu canal, não responde nem apaga comentários e não publica nada sem a sua confirmação.</p>
+    <p>Os comentários e os números são lidos nos clipes que você enviou pelo app e ficam guardados só no seu computador. Eles só saem dele se você clicar em <b>Analisar este post</b>: nesse caso, os números e o texto dos comentários vão para o provedor de IA que você escolheu (com o Ollama, nada sai do PC). Ao desconectar o YouTube, o app apaga os comentários guardados.</p>
+    <p>Esses dados e o acesso (token) ficam apenas no seu computador. Nada é enviado para nós, e nada é compartilhado com terceiros fora da análise com IA descrita acima, que só acontece quando você pede. Você pode remover o acesso do ttheu-clipper à sua conta Google a qualquer momento na <a href="https://security.google.com/settings/security/permissions">página de permissões de segurança do Google</a>. Ao clicar em <b>Desconectar</b> no app, o ttheu-clipper revoga o acesso no Google na mesma hora e apaga o token do seu computador. Se o Google não responder (por exemplo, sem internet), o app avisa e você pode remover o acesso pela página acima. Para apagar todos os dados guardados, exclua a pasta do programa.</p>
     <h3>Instagram</h3>
-    <p>O app usa as permissões necessárias para publicar Reels na sua conta profissional do Instagram e lê o nome, o @ e a foto do seu perfil para mostrar qual conta está conectada. Ele não lê mensagens nem dados de terceiros.</p>
+    <p>O app usa as permissões necessárias para publicar Reels na sua conta profissional do Instagram e lê o nome, o @ e a foto do seu perfil para mostrar qual conta está conectada. Ele não lê suas mensagens.</p>
+    <p>Se você der a permissão opcional de métricas e comentários, o app também lê os números (como visualizações, curtidas, alcance e tempo assistido) e os comentários dos Reels que você postou por ele, com o @ de quem comentou, para mostrar no seu painel. Isso fica guardado só no seu computador. Os números e o texto dos comentários só vão para o provedor de IA que você escolheu se você clicar em <b>Analisar este post</b> (com o Ollama, nada sai do PC). O app não responde nem apaga comentários. Ao desconectar o Instagram, os comentários guardados são apagados.</p>
     <h3>Como desconectar</h3>
     <p>No app, em <b>Contas</b>, clique em Desconectar na rede desejada. O acesso salvo no seu PC é apagado. No YouTube, o app também revoga o acesso no Google na hora, então a autorização deixa de valer mesmo fora do seu PC. Você também pode remover o ttheu-clipper nas configurações de apps conectados de cada rede (no Google, em <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>).</p>
 
