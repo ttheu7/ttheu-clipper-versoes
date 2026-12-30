@@ -26,10 +26,10 @@
   <div class="envolve">
     <span class="selo">Legal</span>
     <h1>Política de <span class="degrade">Privacidade</span></h1>
-    <p class="atualizado">Atualizada em 26 de dezembro de 2026</p>
+    <p class="atualizado">Atualizada em 30 de dezembro de 2026</p>
 
     <div class="resumo">
-      <p><b>Resumo:</b> o ttheu-clipper é um programa que roda no seu computador. Ele não tem servidor nem conta de usuário, e nós não recebemos nenhum dado seu. As suas lives, clipes, transcrições e logins ficam no seu PC. Algo só sai dele quando você usa uma função que depende de outro serviço, como postar numa rede social ou usar uma IA online, e aí vai direto do seu PC para esse serviço.</p>
+      <p><b>Resumo:</b> o ttheu-clipper é um programa que roda no seu computador. Ele não tem conta de usuário e não guarda nenhum dado seu fora do seu PC. As suas lives, clipes, transcrições e logins ficam no seu PC. Algo só sai dele quando você usa uma função que depende de outro serviço, como postar numa rede social ou usar uma IA online, e aí vai do seu PC para esse serviço. A única etapa que passa por um endereço nosso é a troca do código do login direto, que não guarda nada (veja <a href="#login-direto">Login direto</a>).</p>
     </div>
 
     <h2>1. Quem somos</h2>
@@ -48,7 +48,7 @@
     <p>Nós não temos acesso a nada disso. Não há telemetria, estatística de uso, anúncios ou rastreamento no app.</p>
 
     <h2>3. O que sai do seu computador, e quando</h2>
-    <p>Algumas funções precisam conversar com outros serviços. Nesses casos, os dados vão direto do seu computador para o serviço, sem passar por nós, e só quando você usa a função:</p>
+    <p>Algumas funções precisam conversar com outros serviços. Nesses casos, os dados vão do seu computador para o serviço, e só quando você usa a função:</p>
     <ul>
       <li><b>Plataformas de live (Twitch, Kick, YouTube):</b> pedidos para baixar a live e o chat que você escolheu.</li>
       <li><b>Redes onde você posta (TikTok, Instagram, YouTube):</b> quando você clica para postar ou agendar, o app envia o vídeo, o título, a descrição, as hashtags e as opções que você escolheu, como a privacidade. Para conectar, você faz login na própria rede, que devolve um acesso guardado no seu PC.</li>
@@ -59,6 +59,14 @@
     <p>Cada um desses serviços tem a própria política de privacidade, que vale para o que você envia a ele.</p>
 
     <h2>4. Dados das contas que você conecta</h2>
+    <h3 id="login-direto">Login direto</h3>
+    <p>No login direto você entra na sua conta pela página da própria rede (o Google, no caso do YouTube) e o app nunca vê a sua senha. Para concluir o login, a rede exige uma chave secreta do ttheu-clipper que não pode ir dentro do programa. Por isso, essa etapa passa por um intermediário nosso, hospedado no <b>Cloudflare Workers</b>:</p>
+    <ul>
+      <li><b>O que passa por ele:</b> o código temporário do login e, quando o acesso vence, o código de renovação. Ele acrescenta a chave do app, repassa o pedido para a rede e devolve a resposta para o seu computador.</li>
+      <li><b>O que não passa por ele:</b> a sua senha, os seus vídeos, títulos, comentários e números. Isso vai direto do seu PC para a rede.</li>
+      <li><b>O que fica guardado:</b> nada. O intermediário não tem banco de dados e não grava códigos, acessos nem quem entrou. Os acessos ficam só no seu computador.</li>
+    </ul>
+    <p>O Cloudflare pode registrar dados técnicos da conexão, como o endereço IP, conforme a <a href="https://www.cloudflare.com/privacypolicy/">política de privacidade do Cloudflare</a>. Se você usar as suas próprias credenciais (opção avançada na tela Contas), o intermediário não é usado.</p>
     <h3>TikTok</h3>
     <p>Ao conectar o TikTok, o app pede só estas permissões:</p>
     <ul>
@@ -77,7 +85,7 @@
     </ul>
     <p>O app só mexe nos vídeos que ele mesmo enviou e só quando você pede. Ele não apaga nem altera outros vídeos do seu canal, não responde nem apaga comentários e não publica nada sem a sua confirmação.</p>
     <p>Os comentários e os números são lidos nos clipes que você enviou pelo app e ficam guardados só no seu computador. Eles só saem dele se você clicar em <b>Analisar este post</b>: nesse caso, os números e o texto dos comentários vão para o provedor de IA que você escolheu (com o Ollama, nada sai do PC). Ao desconectar o YouTube, o app apaga os comentários guardados.</p>
-    <p>Esses dados e o acesso (token) ficam apenas no seu computador. Nada é enviado para nós, e nada é compartilhado com terceiros fora da análise com IA descrita acima, que só acontece quando você pede. Você pode remover o acesso do ttheu-clipper à sua conta Google a qualquer momento na <a href="https://security.google.com/settings/security/permissions">página de permissões de segurança do Google</a>. Ao clicar em <b>Desconectar</b> no app, o ttheu-clipper revoga o acesso no Google na mesma hora e apaga o token do seu computador. Se o Google não responder (por exemplo, sem internet), o app avisa e você pode remover o acesso pela página acima. Para apagar todos os dados guardados, exclua a pasta do programa.</p>
+    <p>Esses dados e o acesso (token) ficam apenas no seu computador. No login direto, o código do login e o de renovação passam pelo nosso intermediário, que não guarda nada (veja <a href="#login-direto">Login direto</a>). Nada é compartilhado com terceiros fora da análise com IA descrita acima, que só acontece quando você pede. O app também compara os números dos seus posts para escolher melhor os próximos momentos, e essa conta é feita no seu PC. Você pode remover o acesso do ttheu-clipper à sua conta Google a qualquer momento na <a href="https://security.google.com/settings/security/permissions">página de permissões de segurança do Google</a>. Ao clicar em <b>Desconectar</b> no app, o ttheu-clipper revoga o acesso no Google na mesma hora e apaga o token do seu computador. Se o Google não responder (por exemplo, sem internet), o app avisa e você pode remover o acesso pela página acima. Para apagar todos os dados guardados, exclua a pasta do programa.</p>
     <h3>Instagram</h3>
     <p>O app usa as permissões necessárias para publicar Reels na sua conta profissional do Instagram e lê o nome, o @ e a foto do seu perfil para mostrar qual conta está conectada. Ele não lê suas mensagens.</p>
     <p>Se você der a permissão opcional de métricas e comentários, o app também lê os números (como visualizações, curtidas, alcance e tempo assistido) e os comentários dos Reels que você postou por ele, com o @ de quem comentou, para mostrar no seu painel. Isso fica guardado só no seu computador. Os números e o texto dos comentários só vão para o provedor de IA que você escolheu se você clicar em <b>Analisar este post</b> (com o Ollama, nada sai do PC). O app não responde nem apaga comentários. Ao desconectar o Instagram, os comentários guardados são apagados.</p>
@@ -85,7 +93,7 @@
     <p>No app, em <b>Contas</b>, clique em Desconectar na rede desejada. O acesso salvo no seu PC é apagado. No YouTube, o app também revoga o acesso no Google na hora, então a autorização deixa de valer mesmo fora do seu PC. Você também pode remover o ttheu-clipper nas configurações de apps conectados de cada rede (no Google, em <a href="https://myaccount.google.com/connections">myaccount.google.com/connections</a>).</p>
 
     <h2>5. Compartilhamento e venda</h2>
-    <p>Não vendemos, alugamos nem compartilhamos dados, porque não recebemos dados seus.</p>
+    <p>Não vendemos, alugamos nem compartilhamos dados, porque não guardamos dados seus.</p>
 
     <h2>6. Este site</h2>
     <p>Este site é hospedado no GitHub Pages. Ele não usa cookies, analytics nem anúncios. Para mostrar a versão mais nova, a página consulta a API pública do GitHub. O GitHub pode registrar dados técnicos de acesso, como o endereço IP, conforme a <a href="https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement">política de privacidade do GitHub</a>.</p>
@@ -105,9 +113,9 @@
     <section class="ingles" lang="en">
       <span class="selo"></span>
       <h2>Privacy Policy summary</h2>
-      <p>ttheu-clipper is a free Windows desktop app for live streamers. It runs entirely on the user's computer and has no servers or user accounts. We do not collect, store, sell or share any personal data. Recordings, clips, chat logs, transcripts and settings stay on the user's disk. Access tokens and API keys are stored in the Windows Credential Manager.</p>
+      <p>ttheu-clipper is a free Windows desktop app for live streamers. It runs entirely on the user's computer and has no user accounts. The only component we host is a login relay for direct login (see below), which stores nothing. We do not collect, store, sell or share any personal data. Recordings, clips, chat logs, transcripts and settings stay on the user's disk. Access tokens and API keys are stored in the Windows Credential Manager.</p>
       <p>Data leaves the computer only when the user uses a feature that needs another service, and it goes directly from the user's computer to that service: live platforms (Twitch, Kick, YouTube) to download a stream and its chat; TikTok, Instagram and YouTube when the user clicks to post or schedule a clip; the AI provider the user chooses (Gemini, Claude, OpenAI or compatible), which receives transcript excerpts to rate clips and suggest titles (with Ollama, AI runs locally); Telegram, only if the user enables the optional bot; GitHub, to check for updates.</p>
-      <p>YouTube: ttheu-clipper uses YouTube API Services. By connecting YouTube, users are also subject to the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Scopes: <code>youtube.upload</code> uploads the clips the user confirms (with the title, description, tags and privacy status the user chooses). <code>youtube.force-ssl</code> reads the channel name, handle and avatar to show which channel is connected, changes the publish time of a scheduled clip when the user changes it in the app, deletes a scheduled clip from YouTube when the user cancels it, and reads view counts of clips uploaded through the app. The app only changes or deletes videos it uploaded itself, and only when the user asks. This data and the access token stay only on the user's computer and are never sent to us or shared. Users can revoke the app's access at any time at <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.</p>
+      <p>YouTube: ttheu-clipper uses YouTube API Services. By connecting YouTube, users are also subject to the <a href="https://policies.google.com/privacy">Google Privacy Policy</a> and the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. Scopes: <code>youtube.upload</code> uploads the clips the user confirms (with the title, description, tags and privacy status the user chooses). <code>youtube.force-ssl</code> reads the channel name, handle and avatar to show which channel is connected, changes the publish time of a scheduled clip when the user changes it in the app, deletes a scheduled clip from YouTube when the user cancels it, and reads view counts of clips uploaded through the app. The app only changes or deletes videos it uploaded itself, and only when the user asks. This data and the access token are stored only on the user's computer. With direct login, the temporary authorization code and the refresh token pass through our relay (Cloudflare Workers), which adds the app's client secret, forwards the request to Google and returns the response. The relay has no database and stores no codes, tokens or user data. Passwords, videos and statistics never pass through it. Users can revoke the app's access at any time at <a href="https://security.google.com/settings/security/permissions">https://security.google.com/settings/security/permissions</a>.</p>
       <p>TikTok scopes: <code>user.info.basic</code> (show the creator's avatar and nickname on the posting screen), <code>video.upload</code> (send a clip to the creator's TikTok drafts) and <code>video.publish</code> (post a clip when the creator clicks Post). The app does not read followers, messages, past videos or analytics. Users can disconnect any account in the app's Accounts screen, which deletes the stored token. For YouTube, disconnecting also revokes the access token at Google immediately (oauth2.googleapis.com/revoke). Contact: <a href="https://github.com/ttheu7/ttheu-clipper-versoes/issues">github.com/ttheu7/ttheu-clipper-versoes/issues</a>.</p>
     </section>
   </div>
